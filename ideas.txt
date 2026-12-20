@@ -1,0 +1,6 @@
+Project	Time	Difficulty
+QR Code Generator	
+Password Generator
+Expense Tracker	3 days	
+PDF Utility Tool	
+Student Result System

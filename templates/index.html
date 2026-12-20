@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>QR Studio — Modern QR Code Generator</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Flask Static CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- Background Glow -->
+    <div class="bg-glow"></div>
+
+    <!-- Navbar -->
+    <header>
+        <nav class="navbar container">
+
+            <a href="/" class="logo">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-qrcode"></i>
+                </div>
+                <span>QR Studio</span>
+            </a>
+
+            <div class="nav-links">
+                <a href="/">Home</a>
+                <a href="#features">Features</a>
+                <a href="#about">About</a>
+            </div>
+
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <main class="hero container">
+
+        <div class="hero-content">
+
+            <div class="badge">
+                <i class="fa-solid fa-sparkles"></i>
+                FREE & INSTANT QR GENERATOR
+            </div>
+
+            <h1>
+                Create Your QR Code <br>
+                <span class="gradient-text">In Seconds</span>
+            </h1>
+
+            <p class="hero-subtitle">
+                Convert your links, text, Wi-Fi passwords, and information into
+                high-resolution scannable QR codes instantly.
+            </p>
+
+            <div class="trust-badges">
+                <span><i class="fa-solid fa-circle-check"></i> No Sign-up</span>
+                <span><i class="fa-solid fa-circle-check"></i> High Quality PNG</span>
+                <span><i class="fa-solid fa-circle-check"></i> 100% Free</span>
+            </div>
+
+        </div>
+
+        <!-- QR Generator Card -->
+        <div class="generator-card">
+
+            <div class="card-header">
+                <h2>Generate QR Code</h2>
+                <p>Paste your URL or type any text below</p>
+            </div>
+
+            <!-- QR Generator Form -->
+            <form action="/" method="POST" enctype="multipart/form-data">
+
+                <!-- Text Input -->
+                <div class="input-group">
+
+                    <label for="qr-input">Website URL or Text</label>
+
+                    <div class="input-wrapper">
+
+                        <i class="fa-solid fa-link input-icon"></i>
+
+                        <input
+                            type="text"
+                            name="qr_data"
+                            id="qr-input"
+                            placeholder="https://example.com"
+                            value="{{ qr_data if qr_data else '' }}"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+                <!-- Customization Section -->
+                <div class="customization-section">
+
+                    <h3>
+                        <i class="fa-solid fa-sliders"></i>
+                        Customize Your QR
+                    </h3>
+
+                    <div class="customization-grid">
+
+                        <!-- QR Color -->
+                        <div class="custom-option">
+
+                            <label for="qr-color">
+                                QR Code Color
+                            </label>
+
+                            <div class="color-picker-wrapper">
+
+                                <input
+                                    type="color"
+                                    name="qr_color"
+                                    id="qr-color"
+                                    value="{{ qr_color if qr_color else '#111827' }}"
+                                >
+
+                                <span>Choose QR color</span>
+
+                            </div>
+
+                        </div>
+
+                        <!-- Background Color -->
+                        <div class="custom-option">
+
+                            <label for="bg-color">
+                                Background Color
+                            </label>
+
+                            <div class="color-picker-wrapper">
+
+                                <input
+                                    type="color"
+                                    name="bg_color"
+                                    id="bg-color"
+                                    value="{{ bg_color if bg_color else '#ffffff' }}"
+                                >
+
+                                <span>Choose background</span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- QR Size -->
+                    <div class="custom-option size-option">
+
+                        <label for="qr-size">
+                            <i class="fa-solid fa-expand"></i>
+                            QR Code Size
+                        </label>
+
+                        <select name="qr_size" id="qr-size">
+
+                            <option value="5" {% if qr_size == '5' %}selected{% endif %}>
+                                Small
+                            </option>
+
+                            <option value="8" {% if qr_size == '8' %}selected{% endif %}>
+                                Medium
+                            </option>
+
+                            <option value="10" {% if qr_size == '10' or not qr_size %}selected{% endif %}>
+                                Large
+                            </option>
+
+                            <option value="12" {% if qr_size == '12' %}selected{% endif %}>
+                                Extra Large
+                            </option>
+
+                            <option value="15" {% if qr_size == '15' %}selected{% endif %}>
+                                Maximum
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <!-- Logo Upload Section -->
+                    <div class="custom-option logo-option">
+
+                        <label for="logo">
+                            <i class="fa-solid fa-image"></i>
+                            Upload Your Logo
+                        </label>
+
+                        <input
+                            type="file"
+                            id="logo"
+                            name="logo"
+                            accept=".png,.jpg,.jpeg,.webp"
+                        >
+
+                        <small>
+                            Supported formats: PNG, JPG, JPEG, WebP
+                        </small>
+
+                    </div>
+
+                </div>
+
+                <!-- Generate Button -->
+                <button type="submit" class="btn-primary">
+
+                    <span>Generate QR Code</span>
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </button>
+
+            </form>
+
+            <!-- Error Message -->
+            {% if error %}
+
+            <div class="error-message">
+
+                <i class="fa-solid fa-circle-exclamation"></i>
+
+                {{ error }}
+
+            </div>
+
+            {% endif %}
+
+            <!-- QR Code Result -->
+            {% if qr_image %}
+
+            <div class="qr-result">
+
+                <h3>Your QR Code is Ready!</h3>
+
+                <div class="qr-box">
+
+                    <img
+                        src="{{ url_for('static', filename=qr_image) }}"
+                        alt="Generated QR Code"
+                    >
+
+                </div>
+
+                <a
+                    href="{{ url_for('static', filename=qr_image) }}"
+                    download="qr_studio_code.png"
+                    class="btn-download"
+                >
+
+                    <i class="fa-solid fa-download"></i>
+
+                    Download PNG
+
+                </a>
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+    </main>
+
+    <!-- Features Section -->
+    <section class="features container" id="features">
+
+        <div class="section-header">
+
+            <h2>Why Choose QR Studio?</h2>
+
+            <p>
+                Everything you need to create and share QR codes effortlessly.
+            </p>
+
+        </div>
+
+        <div class="feature-grid">
+
+            <div class="feature-card">
+
+                <div class="feature-icon blue">
+                    <i class="fa-solid fa-bolt"></i>
+                </div>
+
+                <h3>Lightning Fast</h3>
+
+                <p>
+                    Generate crisp, error-corrected QR codes in milliseconds
+                    powered by Python.
+                </p>
+
+            </div>
+
+            <div class="feature-card">
+
+                <div class="feature-icon purple">
+                    <i class="fa-solid fa-cloud-arrow-down"></i>
+                </div>
+
+                <h3>Instant Download</h3>
+
+                <p>
+                    Download print-ready, high-resolution QR images
+                    with a single click.
+                </p>
+
+            </div>
+
+            <div class="feature-card">
+
+                <div class="feature-icon green">
+                    <i class="fa-solid fa-mobile-screen-button"></i>
+                </div>
+
+                <h3>Universal Scanning</h3>
+
+                <p>
+                    Compatible with all iOS, Android, and dedicated
+                    barcode scanner apps.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- About Section -->
+    <section class="about container" id="about">
+
+        <div class="about-card">
+
+            <h2>About QR Studio</h2>
+
+            <p>
+                QR Studio is a lightweight, privacy-focused web application
+                built to bridge the gap between physical and digital spaces.
+                Whether it's for your business card, restaurant menu,
+                or portfolio link — generate, preview, and download your
+                QR codes without any watermarks.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- Footer -->
+    <footer>
+
+        <div class="container footer-content">
+
+            <p>© 2026 QR Studio. All rights reserved.</p>
+
+            <p>
+                Built with Python & Flask
+                <span class="heart">❤️</span>
+            </p>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>
+```
